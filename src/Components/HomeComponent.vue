@@ -1,33 +1,33 @@
 <template>
-  <div class="home">
-    <h1 class="fade-in">ยินดีต้อนรับสู่กิจกรรมนักเรียน</h1>
-    <p class="fade-in delay">สำรวจหลากหลายกิจกรรมและค้นหาสิ่งที่คุณชอบ!</p>
-    <div class="links bounce-in">
-      <router-link to="/info" class="nav-btn info">
-        <span>📚</span> ดูข้อมูลกิจกรรม
-      </router-link>
-      <router-link to="/register" class="nav-btn register">
-        <span>📝</span> สมัครเข้าร่วมกิจกรรม
-      </router-link>
-      <router-link to="/contact" class="nav-btn contact">
-        <span>✉️</span> ติดต่อเรา
-      </router-link>
-    </div>
+  <div class="info-container pop-in">
+    <h1>🎉 กิจกรรมที่น่าสนใจสำหรับนักเรียน</h1>
+    <p class="desc">ยินดีต้อนรับสู่หน้าข้อมูลกิจกรรมนักเรียน! ที่นี่มีกิจกรรมหลากหลายให้คุณได้เลือกตามความสนใจ</p>
+    <h2>กิจกรรมที่เปิดรับสมัคร:</h2>
+    <ul>
+      <li class="activity"><span>🎨</span> ชมรมศิลปะ</li>
+      <li class="activity"><span>🔬</span> งานวิทยาศาสตร์</li>
+      <li class="activity"><span>🏆</span> ทีมกีฬา</li>
+      <li class="activity"><span>🎵</span> วงดนตรี</li>
+      <li class="activity"><span>🎭</span> ชมรมการแสดง</li>
+    </ul>
+    <p class="join-msg bounce-in">✨ มาร่วมค้นหาความสนใจและพบเพื่อนใหม่กับเรา! ✨</p>
+    <VisitorCounter />
   </div>
 </template>
 
-<script lang="ts">
-import { defineComponent } from 'vue';
-
-export default defineComponent({
-  name: 'HomeComponent',
-});
+<script setup lang="ts">
+import VisitorCounter from '@/Components/VisitorCounter.vue';
 </script>
 
 <style scoped>
-.home {
+.info-container {
+  padding: 28px 20px;
+  background: linear-gradient(120deg, #f9f9f9 80%, #a8edea22 100%);
+  border-radius: 16px;
+  box-shadow: 0 6px 24px rgba(26,41,128,0.10);
+  max-width: 480px;
+  margin: auto;
   text-align: center;
-  margin-top: 50px;
   animation: popIn 0.8s;
 }
 
@@ -37,81 +37,70 @@ export default defineComponent({
 }
 
 h1 {
-  font-size: 2.5em;
-  color: #4b006e;
-  margin-bottom: 12px;
+  color: #1a2980;
+  font-size: 2rem;
+  margin-bottom: 10px;
   letter-spacing: 1px;
 }
 
-p {
-  font-size: 1.2em;
-  color: #666;
-  margin-bottom: 30px;
-}
-
-.links {
-  display: flex;
-  justify-content: center;
-  gap: 18px;
-  margin-top: 10px;
-}
-
-.nav-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 12px 26px;
-  border-radius: 22px;
+.desc {
+  color: #555;
+  margin-bottom: 18px;
   font-size: 1.08em;
-  font-weight: 500;
-  text-decoration: none;
-  background: linear-gradient(90deg, #e0c3fc 0%, #8ec5fc 100%);
-  color: #4b006e;
-  box-shadow: 0 2px 10px #e0c3fc44;
-  transition: background 0.3s, transform 0.2s, color 0.2s;
-  border: none;
-  cursor: pointer;
-  position: relative;
-  overflow: hidden;
 }
 
-.nav-btn span {
+h2 {
+  color: #4b006e;
+  margin-bottom: 10px;
   font-size: 1.2em;
 }
 
-.nav-btn.info:hover {
-  background: linear-gradient(90deg, #a8edea 0%, #fed6e3 100%);
-  color: #1a2980;
-  transform: translateY(-3px) scale(1.04);
+ul {
+  list-style-type: none;
+  padding: 0;
+  margin-bottom: 18px;
 }
 
-.nav-btn.register:hover {
-  background: linear-gradient(90deg, #f6d365 0%, #fda085 100%);
-  color: #d35400;
-  transform: translateY(-3px) scale(1.04);
+.activity {
+  margin: 8px 0;
+  font-size: 1.08em;
+  background: #e0c3fc33;
+  border-radius: 8px;
+  padding: 8px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background 0.3s, transform 0.2s;
+  cursor: pointer;
+  animation: fadeInUp 0.7s;
 }
 
-.nav-btn.contact:hover {
-  background: linear-gradient(90deg, #f093fb 0%, #f5576c 100%);
-  color: #b31217;
-  transform: translateY(-3px) scale(1.04);
+.activity:hover {
+  background: #fed6e3cc;
+  transform: scale(1.04);
 }
 
-/* Animation */
-.fade-in {
-  opacity: 0;
-  animation: fadeIn 1s forwards;
-}
-.fade-in.delay {
-  animation-delay: 0.5s;
-}
-@keyframes fadeIn {
-  to { opacity: 1; }
+.activity span {
+  font-size: 1.3em;
 }
 
-.bounce-in {
-  animation: bounceIn 0.9s;
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px);}
+  to { opacity: 1; transform: translateY(0);}
 }
+
+.join-msg {
+  color: #28a745;
+  background: #eafaf1;
+  border-radius: 8px;
+  padding: 10px 0;
+  margin-top: 10px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  animation: bounceIn 1s;
+}
+
 @keyframes bounceIn {
   0% {
     opacity: 0;
