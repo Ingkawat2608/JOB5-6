@@ -3,6 +3,8 @@ import HomePage from '../views/HomePage.vue';
 import InfoPage from '../views/InfoPage.vue';
 import ContactPage from '../views/ContactPage.vue';
 import RegisterPage from '../views/RegisterPage.vue';
+import CameraPage from '../views/CameraPage.vue';
+
 
 const routes = [
   {
@@ -24,7 +26,22 @@ const routes = [
     path: '/register',
     name: 'Register',
     component: RegisterPage
-  }
+  },
+  {
+  path: '/users',
+  name: 'Users',
+  component: () => import('@/Components/UserListComponent.vue')
+},
+{
+  path: '/photos',
+  name: 'Photos',
+  component: () => import('@/views/PhotoList.vue')
+},
+{
+    path: '/camera',
+    name: 'Camera',
+    component: CameraPage
+  },
 ];
 
 const router = createRouter({

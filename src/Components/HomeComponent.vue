@@ -9,6 +9,9 @@
       <li class="activity"><span>🏆</span> ทีมกีฬา</li>
       <li class="activity"><span>🎵</span> วงดนตรี</li>
       <li class="activity"><span>🎭</span> ชมรมการแสดง</li>
+       <li><router-link to="/users">รายชื่อผู้ใช้</router-link></li>
+        <li><router-link to="/photos">คลังรูปภาพ</router-link></li>
+        <li><router-link to="/camera">ถ่ายรูป</router-link></li>
     </ul>
     <p class="join-msg bounce-in">✨ มาร่วมค้นหาความสนใจและพบเพื่อนใหม่กับเรา! ✨</p>
     <VisitorCounter />
